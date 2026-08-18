@@ -7,11 +7,11 @@
     "icon": "images/icon.png",
     "homepage": "https://github.com/SystemRDL/vscode-systemrdl",
     "repository": {
-		"type": "git",
-		"url": "https://github.com/SystemRDL/vscode-systemrdl.git"
-	},
-	"bugs": {
-		"url": "https://github.com/SystemRDL/vscode-systemrdl/issues"
+        "type": "git",
+        "url": "https://github.com/SystemRDL/vscode-systemrdl.git"
+    },
+    "bugs": {
+        "url": "https://github.com/SystemRDL/vscode-systemrdl/issues"
     },
     "engines": {
         "vscode": "^1.29.0"
@@ -21,12 +21,19 @@
         "rdl",
         "register",
         "rtl",
-        "hdl"
+        "hdl",
+        "formatter"
     ],
     "categories": [
         "Programming Languages",
-        "Snippets"
+        "Snippets",
+        "Formatters",
+        "Linters"
     ],
+    "activationEvents": [
+        "onLanguage:systemrdl"
+    ],
+    "main": "./src/extension.js",
     "contributes": {
         "languages": [{
             "id": "systemrdl",
@@ -42,6 +49,58 @@
         "snippets": [{
             "language": "systemrdl",
             "path": "./snippets/systemrdl.json"
-        }]
+        }],
+        "configurationDefaults": {
+            "[systemrdl]": {
+                "editor.insertSpaces": true,
+                "editor.tabSize": 4,
+                "editor.detectIndentation": false,
+                "editor.defaultFormatter": "amykyta3.systemrdl"
+            }
+        },
+        "configuration": {
+            "title": "SystemRDL",
+            "properties": {
+                "systemrdl.format.stackSwHw": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Keep consecutive sw and hw property assignments on the same line (acceptable PeakRDL style)."
+                },
+                "systemrdl.format.wrapColumn": {
+                    "type": "number",
+                    "default": 100,
+                    "minimum": 40,
+                    "description": "Column used when wrapping long desc strings."
+                },
+                "systemrdl.format.wrapDescriptions": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Break long desc properties into indented multi-line strings per the PeakRDL style guide."
+                },
+                "systemrdl.style.check": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Report PeakRDL style guide issues as diagnostics while editing."
+                },
+                "systemrdl.style.checkFormatting": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Warn about indentation, brace placement, spacing, and one-property-per-line issues."
+                },
+                "systemrdl.style.checkNames": {
+                    "type": "boolean",
+                    "default": true,
+                    "markdownDescription": "Hint when component/instance names are not lowercase, or parameters/macros are not uppercase. Datasheet names may keep their original case."
+                },
+                "systemrdl.style.checkPrefixes": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Hint when instance names repeat a parent component name as a prefix."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "test": "node test/formatter.test.js"
     }
 }
